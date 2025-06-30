@@ -286,60 +286,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
  
 **These:** 20% der Daten in Unternehmen werden in Excel verwaltet
  
@@ -472,12 +418,19 @@ Dasjenige Attribut, von dem das Abhängige abhängt, wird zum Schlüssel in der 
 Bringe das Zeugniss schrittweise nach 3NF:
 
 Vorgehen: Alle Attribute werden gesammelt:
+#Bringe die Tabelle nach 1NF:
 ...
-Zeugniss()
+1NF_Zeugniss(_Nachname_,_Vorname_,_Schuljahr_,_Halbjahr_,_Geburtsdatum_, Geburtsort, Beruf, Fachklasse, Fehlstunden, UnentschFehlstd, Fächer, Noten, Zeugnisdatum, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbetreich)
+...
 
 
+## Bringe die Tabelle nach 2NF:
 
+...
+1NF_Zeugniss(_Nachname_,_Vorname_,_Schuljahr_,_Halbjahr_,_Geburtsdatum_,Beruf, Fachklasse, Fehlstunden, UnentschFehlstd, Fächer, Noten, Zeugnisdatum, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbetreich)
+...
 
+Student(_Nachname_, _Vorname_, _Geburtsdatum_, Geburtsort, Beruf)
 
 
 
