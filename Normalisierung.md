@@ -105,6 +105,23 @@ KünstlerCD(_**Künstlername**, _** CD - Titel**_, Label)
  
  ##Forderungen der 3NF nach Codd
 
-*
- 
- 
+1. Tabelle muss bereits in 2NF sein
+2. Es darf keine Abhängigkeiten zwischen Nichtschlüsselatributen geben.
+
+Für jedes Nichtschlüsselatribut ist die Frage zu stellen: "Können Sie mir den Wert nennen wenn ich den Wert eines anderen Nichtschlüsselatributes 
+gebe?
+Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?
+...
+3NF_CD - Sammlung (_**Künstlername**_, Geburtsdatum,_** CD - Titel**_, Label, Landkürzel, Land,_** Liedname**_, Spieldauer)
+
+3NF_Künstler(_**Künstlername**_,Geburtsdatum)
+
+KünstlerCD(_**Künstlername**, _** CD - Titel**_, Label, Spieldauer)
+3NF_Land(_LandKürzel_, Land)
+3NF_Label(_label_, Landkürzel)
+
+Die Tabelle CD-Sammlung hat keine Nichtschlüsselatribute. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.
+Die Tabelle KÜsntler hat nur ein Nichtschlüsselatribut. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.
+Das LAnd ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist die Antwort eindeutig "Deutschland".
+Das abhängige Atribut wird nun ausgeschnitten und in eine neue TAbelle eingefügt.
+Dasjenige Attribut, von dem das Abhängige abhängt, wird zum Schlüssel in der neuen Tabelle.
